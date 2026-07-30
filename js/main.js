@@ -59,34 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ---- MOBİL MENÜ BUTONU → SIDE PANEL AÇAR ----
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const scrollSidePanel = document.getElementById('scrollSidePanel');
-    const sidePanelBackdrop = document.getElementById('sidePanelBackdrop');
-    const sidePanelClose = document.getElementById('sidePanelClose');
-
-    if (mobileMenuBtn && scrollSidePanel) {
-        mobileMenuBtn.addEventListener('click', () => {
-            scrollSidePanel.classList.add('open');
-            if (sidePanelBackdrop) sidePanelBackdrop.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        });
-        if (sidePanelClose) {
-            sidePanelClose.addEventListener('click', () => {
-                scrollSidePanel.classList.remove('open');
-                if (sidePanelBackdrop) sidePanelBackdrop.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        }
-        if (sidePanelBackdrop) {
-            sidePanelBackdrop.addEventListener('click', () => {
-                scrollSidePanel.classList.remove('open');
-                sidePanelBackdrop.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        }
-    }
-
 
     // ---- DİL DEĞİŞTİRME ----
     const langBtns = document.querySelectorAll('.lang-btn');
@@ -175,21 +147,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollSidePanel = document.getElementById('scrollSidePanel');
     const sidePanelBackdrop = document.getElementById('sidePanelBackdrop');
     const sidePanelClose = document.getElementById('sidePanelClose');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn'); // Mobil menü butonu eklendi
 
     function openSidePanel() {
-        scrollSidePanel.classList.add('open');
-        sidePanelBackdrop.classList.add('open');
+        if (scrollSidePanel) scrollSidePanel.classList.add('open');
+        if (sidePanelBackdrop) sidePanelBackdrop.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
 
     function closeSidePanel() {
-        scrollSidePanel.classList.remove('open');
-        sidePanelBackdrop.classList.remove('open');
+        if (scrollSidePanel) scrollSidePanel.classList.remove('open');
+        if (sidePanelBackdrop) sidePanelBackdrop.classList.remove('open');
         document.body.style.overflow = '';
     }
 
     if (scrollMenuBtn) {
         scrollMenuBtn.addEventListener('click', openSidePanel);
+    }
+    
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', openSidePanel);
     }
 
     if (sidePanelClose) {
