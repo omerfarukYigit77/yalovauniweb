@@ -75,3 +75,5 @@
     color: var(--yu-teal-dark);
     padding-left: 24px;
 }
+/* Masaüstünde mobil brand gizli */
+.mobile-navbar-brand { display: none; }

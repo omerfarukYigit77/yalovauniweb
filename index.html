@@ -18,7 +18,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=72">
+    <link rel="stylesheet" href="css/style.css?v=79">
 </head>
 <body>
 
@@ -263,12 +263,18 @@
             </li>
         </ul>
 
-        <!-- Mobil Hamburger -->
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç/Kapat">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <!-- Mobil Navbar (sadece telefonda görünür: logo + üniversite adı + hamburger) -->
+        <div class="mobile-navbar-brand">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç/Kapat">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="mobile-logo-link">
+                <img src="images/yeni_logo_transparent.png" alt="Logo" class="mobile-logo-img">
+                <span class="mobile-logo-text">YALOVA<br>ÜNİVERSİTESİ</span>
+            </a>
+        </div>
 
         <!-- Scroll durumunda açılan Side Panel (Boğaziçi tarzı) -->
         <!-- Bu panel body'de değil, navbar-container dışında olacak -->

@@ -15,10 +15,48 @@
         display: none;
     }
 
+    /* Desktop scroll butonları gizle */
+    .navbar-scroll-left,
+    .navbar-scroll-right {
+        display: none !important;
+    }
+
+    /* Mobil brand bloğu görünür */
+    .mobile-navbar-brand {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
     .mobile-toggle {
         display: flex;
-        position: absolute;
-        right: 24px;
+        position: static;
+        transform: none;
+        flex-shrink: 0;
+    }
+
+    .mobile-logo-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .mobile-logo-img {
+        height: 40px;
+        width: auto;
+    }
+
+    .mobile-logo-text {
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.5px;
     }
 
     .mobile-menu {
