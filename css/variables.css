@@ -1,0 +1,31 @@
+/* ---------- CSS VARIABLES ---------- */
+:root {
+    /* Ana renkler (logo'dan) */
+    --yu-crimson:       #A71C3D;
+    --yu-crimson-dark:  #8A1632;
+    --yu-crimson-deep:  #5A0F1E;
+    --yu-teal:          #4DBBC9;
+    --yu-teal-dark:     #18636D;
+    --yu-teal-deep:     #0E4A52;
+    --yu-teal-light:    #E8F6F8;
+
+    /* Nötr renkler */
+    --yu-dark:          #1A1A2E;
+    --yu-gray:          #6B7A8D;
+    --yu-gray-light:    #94A3B8;
+    --yu-light:         #F8FAFB;
+    --yu-white:         #FFFFFF;
+    --yu-border:        #E2E8F0;
+
+    /* Boyutlar */
+    --topbar-h:   42px;
+    --navbar-h:   120px;
+
+    /* Geçişler */
+    --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Font */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+}

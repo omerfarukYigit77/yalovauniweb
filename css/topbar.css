@@ -1,0 +1,67 @@
+/* ============================================================
+   TOP BAR (Reference Image Design)
+   ============================================================ */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    height: var(--topbar-h);
+    background: transparent; /* Assuming navbar gradient handles the background or we give it a solid base */
+    background: linear-gradient(135deg, var(--yu-teal-deep) 0%, var(--yu-teal-dark) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topbar-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* All items aligned to the right */
+    gap: 8px; /* Space between buttons */
+}
+
+/* Base button style for topbar */
+.btn-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* White thin border */
+    border-radius: 8px; /* Rounded corners */
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05); /* Slight transparent white */
+    transition: all 0.25s ease;
+}
+
+.btn-topbar i {
+    font-size: 14px;
+}
+
+.btn-topbar:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #fff;
+}
+
+/* Icon-only button style */
+.btn-topbar.icon-only {
+    padding: 0;
+    width: 32px;
+    font-size: 13px; /* Slightly larger icon for square buttons */
+}
+
+.btn-topbar.icon-only i {
+    margin: 0;
+    font-size: 15px;
+}

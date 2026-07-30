@@ -1,0 +1,207 @@
+/* ============================================================
+   DUYURULAR BÖLÜMÜ (BTÜ Style)
+   ============================================================ */
+.announcements-section {
+    padding: 70px 0;
+    background: #f8f9fa; /* Very light grey */
+}
+
+.announcements-container {
+    display: flex;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ann-left {
+    flex: 1;
+}
+
+.ann-right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ann-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.ann-tab {
+    font-size: 22px;
+    color: #999;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.ann-tab:hover {
+    color: var(--yu-navy);
+}
+
+.ann-tab.active {
+    color: var(--yu-navy);
+    font-weight: 700;
+}
+
+.ann-tab .slash {
+    display: none;
+    color: var(--yu-crimson); /* Bordo slash */
+    margin-right: 8px;
+    font-weight: 800;
+}
+
+.ann-tab.active .slash {
+    display: inline-block;
+}
+
+/* Left Image */
+.ann-featured {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.ann-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.ann-featured:hover .ann-img {
+    transform: scale(1.03);
+}
+
+/* Right List */
+.ann-list-container {
+    flex: 1;
+    position: relative;
+    min-height: 250px;
+}
+
+.ann-list {
+    display: none;
+    flex-direction: column;
+}
+
+.ann-list.active {
+    display: flex;
+}
+
+.ann-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eaeaea;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.ann-item:last-child {
+    border-bottom: none;
+}
+
+.ann-item:hover {
+    background: rgba(0,0,0,0.02);
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    border-radius: 6px;
+}
+
+.ann-icon {
+    font-size: 24px;
+    color: #e0e0e0;
+    margin-top: 5px;
+    transition: color 0.3s ease;
+    transform: rotate(-15deg);
+}
+
+.ann-item:hover .ann-icon {
+    color: var(--yu-teal);
+    transform: rotate(0);
+}
+
+.ann-content {
+    flex: 1;
+}
+
+.ann-date {
+    display: block;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.ann-title {
+    font-size: 16px;
+    color: var(--yu-navy);
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.ann-item:hover .ann-title {
+    color: var(--yu-crimson);
+}
+
+.btn-show-all {
+    display: inline-block;
+    align-self: flex-end;
+    margin-top: 25px;
+    background: var(--yu-dark);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-show-all:hover {
+    background: var(--yu-crimson);
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    .announcements-container {
+        flex-direction: column;
+    }
+}
+
+/* Marquee Animation for Announcements */
+.ann-marquee-wrapper {
+    height: 180px; 
+    overflow: hidden;
+    position: relative;
+    border-top: 1px dashed #eaeaea;
+    margin-top: 5px;
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.ann-marquee {
+    display: flex;
+    flex-direction: column;
+    animation: scrollVertical 15s linear infinite;
+}
+
+.ann-marquee:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollVertical {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); } 
+}

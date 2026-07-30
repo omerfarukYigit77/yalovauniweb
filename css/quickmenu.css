@@ -1,0 +1,284 @@
+/* ============================================================
+   HIZLI ERİŞİM MENÜSÜ (Sağdan Açılan Yarım Ekran Panel)
+   ============================================================ */
+
+.quick-access-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s var(--ease);
+}
+
+.quick-access-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Arka plan gölgesi (Kapatmak için tıklanabilir alan) */
+.qa-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Yarı saydam siyah */
+    backdrop-filter: blur(3px);
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Sağdan Kayan Panel */
+.qa-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 65vw; /* Sayfanın yaklaşık yarısı/üçte ikisi */
+    min-width: 600px; /* Daha küçük laptop ekranları için minimum genişlik düşürüldü */
+    height: 100%;
+    background: #0f4066; /* Boğaziçi mavi */
+    display: flex; /* Sidebar ve Content yanyana */
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.quick-access-overlay.active .qa-panel {
+    transform: translateX(0);
+}
+
+/* Kapat Butonu */
+.quick-access-close {
+    position: absolute;
+    top: 20px;
+    left: -25px; /* Panelin dışına taşır */
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #0f4066;
+    cursor: pointer;
+    z-index: 2010;
+    box-shadow: -4px 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.quick-access-close:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* Sol Sidebar (Panelin içinde) */
+.qa-sidebar {
+    width: 280px;
+    background: #0d3656;
+    height: 100%;
+    padding: 60px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.qa-sidebar::-webkit-scrollbar { width: 4px; }
+.qa-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
+
+.qa-logo {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 40px;
+    line-height: 1.2;
+}
+
+.qa-logo strong {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Hap Butonlar (Pills) */
+.qa-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: auto;
+}
+
+.qa-pill {
+    background: #fff;
+    color: #0f4066;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.qa-pill:hover {
+    background: var(--yu-teal);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* İletişim Bilgileri */
+.qa-contact {
+    margin-top: 50px;
+    color: #fff;
+}
+
+.qa-contact p { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+.qa-contact h4 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+
+.qa-social {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.qa-social a {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.qa-social a:hover {
+    background: #fff; color: #0f4066;
+}
+
+/* Sağ İçerik Alanı */
+.qa-content {
+    flex: 1;
+    padding: 50px 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Üst Sekmeler (Tabs) */
+.qa-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.qa-tab {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.qa-tab.active {
+    background: #fff;
+    color: #0f4066;
+    border-color: #fff;
+}
+
+.qa-tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Kart Grid Alanı */
+.qa-grid-container {
+    flex: 1;
+}
+
+.qa-grid {
+    display: none; /* JS ile açılacak */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.qa-grid.active {
+    display: grid;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.qa-card {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    min-height: 150px;
+}
+
+.qa-card i {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.qa-card span {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.qa-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #fff;
+    transform: translateY(-4px);
+}
+
+/* H�zl� Men� Butonu (Navbar ��i) */
+.btn-quick-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-quick-menu:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}

@@ -1,0 +1,91 @@
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: flex;
+        position: absolute;
+        right: 24px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .navbar-container {
+        justify-content: center;
+    }
+
+    .navbar-logo {
+        margin: 0 auto;
+    }
+}
+
+/* Mobil */
+@media (max-width: 640px) {
+    :root {
+        --topbar-h: 38px;
+        --navbar-h: 72px;
+    }
+
+    .topbar-link span {
+        display: none;
+    }
+
+    .topbar-link {
+        padding: 0 12px;
+        border-right: none;
+    }
+
+    .topbar-link i {
+        font-size: 14px;
+    }
+
+    .logo-img {
+        height: 55px;
+    }
+
+    .navbar.scrolled .logo-img {
+        height: 48px;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary-hero,
+    .btn-outline-hero {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Küçük mobil */
+@media (max-width: 400px) {
+    .topbar-container {
+        padding: 0 12px;
+    }
+
+    .navbar-container {
+        padding: 0 16px;
+    }
+
+    .lang-btn {
+        padding: 3px 8px;
+        font-size: 10px;
+    }
+}

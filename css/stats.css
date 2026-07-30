@@ -1,0 +1,129 @@
+/* ============================================================
+   STATS SECTION (Gauge Theme - High-Tech)
+   ============================================================ */
+
+.stats-section.gauge-theme {
+    position: relative;
+    padding: 100px 0;
+    background: #1a4b54; /* Deep tech blue/slate background */
+    color: white;
+    overflow: hidden;
+}
+
+/* Subtle grid pattern for tech vibe */
+.stats-section.gauge-theme::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    display: none;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 0;
+}
+
+.stats-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.stats-title {
+    font-size: 38px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 70px;
+    color: #f8fafc;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.stat-gauge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Gauge Circle Container */
+.gauge-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-bottom: 24px;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* Start at 12 o'clock */
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 8;
+}
+
+.gauge-progress {
+    fill: none;
+    stroke: #e63946; /* Yalova Teal */
+    stroke-width: 8;
+    stroke-linecap: round;
+    /* transition is handled by JS, but we put a default one here just in case */
+    transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Inner content of gauge */
+.gauge-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.gauge-content i {
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 30px rgba(230, 57, 70, 0.8);
+}
+
+.stat-label {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .stats-section.gauge-theme {
+        padding: 60px 0;
+    }
+    .stats-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+    .gauge-container {
+        width: 150px;
+        height: 150px;
+    }
+    .stat-number {
+        font-size: 28px;
+    }
+}

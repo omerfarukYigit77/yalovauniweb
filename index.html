@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yalova Üniversitesi | Anasayfa</title>
+    <meta name="description" content="Yalova Üniversitesi resmi web sitesi. Akademik programlar, araştırma, kampüs yaşamı ve daha fazlası.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=70">
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<div class="topbar" id="topbar">
+    <div class="topbar-container">
+        <a href="#" class="btn-topbar"><i class="fas fa-user-plus"></i> ADAY ÖĞRENCİ</a>
+        <a href="#" class="btn-topbar"><i class="fas fa-user-tie"></i> ÖĞRENCİ</a>
+        <a href="#" class="btn-topbar"><i class="fas fa-graduation-cap"></i> MEZUN</a>
+        
+        <!-- İkonlu Butonlar -->
+        <a href="iletisim.html" class="btn-topbar icon-only" title="İletişim / Harita"><i class="fas fa-map-marker-alt"></i></a>
+        <a href="#" class="btn-topbar icon-only" title="Paylaş" id="btnShareOverlay"><i class="fas fa-share-nodes"></i></a>
+        
+        <!-- Dil Seçeneği -->
+        <a href="#" class="btn-topbar icon-only">EN</a>
+    </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-container">
+
+        <!-- Scroll durumunda sol taraf (MENÜ butonu) — Boğaziçi tarzı -->
+        <div class="navbar-scroll-left">
+            <button class="btn-scroll-nav" id="scrollMenuBtn"><i class="fas fa-bars"></i> MENÜ</button>
+        </div>
+
+        <!-- Scroll durumunda sağ taraf (Arama + Hızlı Menü) — Boğaziçi tarzı -->
+        <div class="navbar-scroll-right">
+            <button class="btn-scroll-search" title="Ara"><i class="fas fa-search"></i></button>
+            <button class="btn-scroll-nav" id="scrollQuickMenuBtn"><i class="fas fa-th"></i> HIZLI MENÜ</button>
+        </div>
+
+        <!-- Sol Menü -->
+        <ul class="nav-menu nav-left">
+            <li class="nav-item has-mega">
+                <a href="#" class="nav-link">ÜNİVERSİTEMİZ <i class="fas fa-chevron-down nav-caret"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Kurumsal</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Tarihçe</a></li>
+                                <li><a href="#">Misyon, Vizyon ve Değerlerimiz</a></li>
+                                <li><a href="#">Organizasyon Şeması</a></li>
+                                <li><a href="#">2024-2028 Stratejik Planı</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Tanıtım</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Üniversitemizi Keşfedin</a></li>
+                                <li><a href="#">Sayılarla Üniversitemiz</a></li>
+                                <li><a href="#">Ziyaret Talep Formu</a></li>
+                                <li><a href="#">Üniversite Tanıtım</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">İletişim & Diğer</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">İş Birliklerimiz</a></li>
+                                <li><a href="#">E-Bülten</a></li>
+                                <li><a href="#">Komisyonlar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item has-mega">
+                <a href="#" class="nav-link">YÖNETİM <i class="fas fa-chevron-down nav-caret"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Rektörlük & Sekreterlik</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Rektörlük</a></li>
+                                <li><a href="#">Genel Sekreter</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Daire Başkanlıkları</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Bilgi İşlem</a></li>
+                                <li><a href="#">İdari ve Mali İşler</a></li>
+                                <li><a href="#">Kütüphane ve Dokümantasyon</a></li>
+                                <li><a href="#">Öğrenci İşleri</a></li>
+                                <li><a href="#">Personel</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Diğer Birimler</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Sağlık, Kültür ve Spor</a></li>
+                                <li><a href="#">Strateji Geliştirme</a></li>
+                                <li><a href="#">Yapı İşleri ve Teknik</a></li>
+                                <li><a href="#">Döner Sermaye İşletme Md.</a></li>
+                                <li><a href="#">Evrak ve Diploma Doğrulama</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item has-mega">
+                <a href="#" class="nav-link">AKADEMİK <i class="fas fa-chevron-down nav-caret"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Fakülteler</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Hukuk Fakültesi</a></li>
+                                <li><a href="#">İktisadi ve İdari Bilimler</a></li>
+                                <li><a href="#">İnsan ve Toplum Bilimleri</a></li>
+                                <li><a href="#">İlahiyat Fakültesi</a></li>
+                                <li><a href="#">Mühendislik Fakültesi</a></li>
+                                <li><a href="#">Sağlık Bilimleri Fakültesi</a></li>
+                                <li><a href="#">Sanat ve Tasarım Fakültesi</a></li>
+                                <li><a href="#">Spor Bilimleri Fakültesi</a></li>
+                                <li><a href="#">Tıp Fakültesi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Enstitüler ve MYO</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Lisansüstü Eğitim Enstitüsü</a></li>
+                                <li><a href="#">Yabancı Diller YO</a></li>
+                                <li><a href="#">Altınova MYO</a></li>
+                                <li><a href="#">Armutlu MYO</a></li>
+                                <li><a href="#">Çınarcık MYO</a></li>
+                                <li><a href="#">Termal Sağlık Hizmetleri MYO</a></li>
+                                <li><a href="#">Yalova MYO</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Koordinatörlükler I</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Ar-Ge Koordinatörlüğü</a></li>
+                                <li><a href="#">Bilimsel Araştırma Projeleri</a></li>
+                                <li><a href="#">Büyük Veri Koordinatörlüğü</a></li>
+                                <li><a href="#">Dış İlişkiler (YUDİK)</a></li>
+                                <li><a href="#">Dış Kaynaklı Projeler</a></li>
+                                <li><a href="#">Eğitim ve Öğretim</a></li>
+                                <li><a href="#">Engelsiz Üniversite</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Koordinatörlükler II</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Etik Kurullar</a></li>
+                                <li><a href="#">İş Sağlığı ve Güvenliği Kurulu</a></li>
+                                <li><a href="#">Kalite Koordinatörlüğü</a></li>
+                                <li><a href="#">Kariyer Merkezi</a></li>
+                                <li><a href="#">Ortak Dersler Bölümü</a></li>
+                                <li><a href="#">Pedagojik Formasyon</a></li>
+                                <li><a href="#">Sürdürülebilirlik</a></li>
+                                <li><a href="#">Toplumsal Katkı</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item has-mega">
+                <a href="#" class="nav-link">ÖĞRENCİ <i class="fas fa-chevron-down nav-caret"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Öğrenci Hizmetleri</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Aday Öğrenciler</a></li>
+                                <li><a href="#">Öğrenci Bilgi Sistemi</a></li>
+                                <li><a href="#">Akademik Takvim</a></li>
+                                <li><a href="#">Diploma Sorgulama</a></li>
+                                <li><a href="#">Mezun Portalı</a></li>
+                                <li><a href="#">Telefon Rehberi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Kampüs Yaşamı</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Uzaktan Eğitim (YÜZEM)</a></li>
+                                <li><a href="#">Yalova'da Yaşam</a></li>
+                                <li><a href="#">Öğrenci Oryantasyon Kılavuzu</a></li>
+                                <li><a href="#">Yerleşkede Hayat</a></li>
+                                <li><a href="#">Aylık Yemek Menüsü</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Ortadaki Logo -->
+        <a href="index.html" class="navbar-logo" aria-label="Yalova Üniversitesi Anasayfa">
+            <img src="Yalova-Universitesi-Logo.png" alt="Yalova Üniversitesi Logo" class="logo-img">
+        </a>
+
+        <!-- Sağ Menü -->
+        <ul class="nav-menu nav-right">
+            <li class="nav-item has-mega">
+                <a href="#" class="nav-link">ARAŞTIRMA <i class="fas fa-chevron-down nav-caret"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Araştırma Merkezleri I</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Acil Durum ve Afet Yönetimi</a></li>
+                                <li><a href="#">Engelli Çalışmaları</a></li>
+                                <li><a href="#">Fizyoterapi ve Rehabilitasyon</a></li>
+                                <li><a href="#">Girişimcilik ve İşletmecilik (YÜGİM)</a></li>
+                                <li><a href="#">Merkezi Araştırma Lab. (YÜMERLAB)</a></li>
+                                <li><a href="#">İslami Çalışmalar</a></li>
+                                <li><a href="#">Sürekli Eğitim (YÜSEM)</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h6 class="mega-heading">Araştırma Merkezleri II</h6>
+                            <ul class="mega-list">
+                                <li><a href="#">Kadın ve Aile Araştırmaları (YÜKAM)</a></li>
+                                <li><a href="#">Siber Güvenlik</a></li>
+                                <li><a href="#">Türkçe Öğretimi (YTÖMER)</a></li>
+                                <li><a href="#">Türk Dünyası Çalışmaları</a></li>
+                                <li><a href="#">Teknoloji Transfer Ofisi</a></li>
+                                <li><a href="#">Uzaktan Eğitim (YÜZEM)</a></li>
+                                <li><a href="#">Uluslararası Öğrenci Koordinasyon</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">MEVZUAT</a>
+            </li>
+            <li class="nav-item">
+                <a href="iletisim.html" class="nav-link">İLETİŞİM</a>
+            </li>
+            <li class="nav-item" style="display:flex; align-items:center; margin-left:15px;">
+                <button class="btn-quick-menu" id="quickMenuBtn"><i class="fas fa-th"></i> HIZLI MENÜ</button>
+            </li>
+        </ul>
+
+        <!-- Mobil Hamburger -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç/Kapat">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Scroll durumunda açılan Side Panel (Boğaziçi tarzı) -->
+        <!-- Bu panel body'de değil, navbar-container dışında olacak -->
+
+    </div>
+</nav>
+
+<!-- Scroll Side Panel (Boğaziçi tarzı — soldan kayan menü) -->
+<div class="scroll-side-panel-backdrop" id="sidePanelBackdrop"></div>
+<div class="scroll-side-panel" id="scrollSidePanel">
+    <div class="side-panel-header">
+        <span class="side-panel-title">MOBİL MENÜ</span>
+        <button class="side-panel-close" id="sidePanelClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="side-panel-nav">
+        <li class="side-panel-item">
+            <a href="index.html" class="side-panel-link">ANASAYFA</a>
+        </li>
+        <li class="side-panel-item">
+            <div class="side-panel-link" data-toggle="sub">ÜNİVERSİTEMİZ <i class="fas fa-chevron-down"></i></div>
+            <div class="side-panel-sub">
+                <a href="#">Tarihçe</a>
+                <a href="#">Rektörlük</a>
+                <a href="#">Organizasyon Şeması</a>
+                <a href="#">Stratejik Plan</a>
+                <a href="#">Üniversitemizi Keşfedin</a>
+                <a href="#">Sayılarla Üniversitemiz</a>
+            </div>
+        </li>
+        <li class="side-panel-item">
+            <div class="side-panel-link" data-toggle="sub">YÖNETİM <i class="fas fa-chevron-down"></i></div>
+            <div class="side-panel-sub">
+                <a href="#">Rektör</a>
+                <a href="#">Rektör Yardımcıları</a>
+                <a href="#">Genel Sekreterlik</a>
+                <a href="#">Senato</a>
+                <a href="#">Yönetim Kurulu</a>
+                <!-- Nested accordion for Daire Başkanlıkları -->
+                <div class="side-panel-nested-item">
+                    <div class="side-panel-nested-link" data-toggle="nested-sub">Daire Başkanlıkları <i class="fas fa-chevron-down"></i></div>
+                    <div class="side-panel-nested-sub">
+                        <a href="#">Bilgi İşlem Daire Bşk.</a>
+                        <a href="#">İdari ve Mali İşler Daire Bşk.</a>
+                        <a href="#">Öğrenci İşleri Daire Bşk.</a>
+                        <a href="#">Personel Daire Bşk.</a>
+                        <a href="#">Sağlık, Kültür ve Spor Daire Bşk.</a>
+                        <a href="#">Strateji Geliştirme Daire Bşk.</a>
+                        <a href="#">Yapı İşleri ve Teknik Daire Bşk.</a>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li class="side-panel-item">
+            <div class="side-panel-link" data-toggle="sub">AKADEMİK <i class="fas fa-chevron-down"></i></div>
+            <div class="side-panel-sub">
+                <a href="#">Fakülteler</a>
+                <a href="#">Enstitüler</a>
+                <a href="#">Meslek Yüksekokulları</a>
+                <a href="#">Bölümler</a>
+                <a href="#">Kütüphane ve Dokümantasyon</a>
+            </div>
+        </li>
+        <li class="side-panel-item">
+            <div class="side-panel-link" data-toggle="sub">ÖĞRENCİ <i class="fas fa-chevron-down"></i></div>
+            <div class="side-panel-sub">
+                <a href="#">Aday Öğrenciler</a>
+                <a href="#">Öğrenci Bilgi Sistemi</a>
+                <a href="#">Akademik Takvim</a>
+                <a href="#">Diploma Sorgulama</a>
+                <a href="#">Oryantasyon Kılavuzu</a>
+            </div>
+        </li>
+        <li class="side-panel-item">
+            <div class="side-panel-link" data-toggle="sub">ARAŞTIRMA <i class="fas fa-chevron-down"></i></div>
+            <div class="side-panel-sub">
+                <a href="#">Araştırma Merkezleri</a>
+                <a href="#">Bilimsel Yayınlar</a>
+                <a href="#">Proje Destek Ofisi</a>
+                <a href="#">TTO / Teknoloji Transferi</a>
+            </div>
+        </li>
+        <li class="side-panel-item">
+            <a href="#" class="side-panel-link">MEVZUAT</a>
+        </li>
+        <li class="side-panel-item">
+            <a href="iletisim.html" class="side-panel-link">İLETİŞİM</a>
+        </li>
+    </ul>
+</div>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-list">
+            <li><a href="#">ÜNİVERSİTEMİZ</a></li>
+            <li><a href="#">YÖNETİM</a></li>
+            <li><a href="#">AKADEMİK</a></li>
+            <li><a href="#">ÖĞRENCİ</a></li>
+            <li><a href="#">ARAŞTIRMA</a></li>
+            <li><a href="#">MEVZUAT</a></li>
+            <li><a href="#">İLETİŞİM</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION (Placeholder — içerik sonra eklenecek)
+     ============================================================ -->
+<section class="hero" id="hero">
+    <!-- Slider Görselleri ve İçerikleri -->
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80');">
+        <!-- İçerik doğrudan slaytın içinde -->
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-leaf"></i> Yalova Üniversitesi</span>
+            <h1 class="hero-title">Geleceği Birlikte<br><strong>İnşa Ediyoruz</strong></h1>
+            <p class="hero-desc">Doğa ile iç içe, uluslararası standartlarda eğitim ve araştırma fırsatlarıyla parlak bir gelecek sizi bekliyor.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary-hero">Keşfet <i class="fas fa-arrow-right"></i></a>
+                <a href="#" class="btn-outline-hero"><i class="fas fa-play-circle"></i> Tanıtım Filmi</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1920&q=80');">
+        <!-- İçerik doğrudan slaytın içinde -->
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-leaf"></i> Kampüs Yaşamı</span>
+            <h1 class="hero-title">Yenilikçi ve<br><strong>Dinamik Kampüs</strong></h1>
+            <p class="hero-desc">Sosyal alanlar, öğrenci kulüpleri ve modern altyapı ile dolu dolu bir üniversite hayatı.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary-hero">Kampüsü İncele <i class="fas fa-map-marked-alt"></i></a>
+                <a href="#" class="btn-outline-hero"><i class="fas fa-calendar-alt"></i> Etkinlikler</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80');">
+        <!-- İçerik doğrudan slaytın içinde -->
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-leaf"></i> Akademik Başarı</span>
+            <h1 class="hero-title">Bilimin<br><strong>Işığında İlerliyoruz</strong></h1>
+            <p class="hero-desc">Uzman akademik kadromuz ile araştırma ve geliştirmeye öncülük ediyoruz.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary-hero">Fakülteler <i class="fas fa-university"></i></a>
+                <a href="#" class="btn-outline-hero"><i class="fas fa-microscope"></i> Araştırma Merkezleri</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1920&q=80');">
+        <!-- İçerik doğrudan slaytın içinde -->
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-leaf"></i> Uluslararası</span>
+            <h1 class="hero-title">Dünyaya<br><strong>Açılan Kapınız</strong></h1>
+            <p class="hero-desc">Erasmus+ ve değişim programları ile küresel bir eğitim deneyimi yaşayın.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary-hero">Uluslararası Ofis <i class="fas fa-globe"></i></a>
+                <a href="#" class="btn-outline-hero"><i class="fas fa-plane"></i> Değişim Programları</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=1920&q=80');">
+        <!-- İçerik doğrudan slaytın içinde -->
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-leaf"></i> Sosyal Sorumluluk</span>
+            <h1 class="hero-title">Topluma<br><strong>Değer Katıyoruz</strong></h1>
+            <p class="hero-desc">Sürdürülebilirlik projeleri ve sosyal farkındalık çalışmalarıyla geleceğe umut oluyoruz.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary-hero">Projelerimiz <i class="fas fa-hands-helping"></i></a>
+                <a href="#" class="btn-outline-hero"><i class="fas fa-heart"></i> Gönüllülük</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-overlay"></div>
+    
+    <!-- Özel Slider Noktaları (Indicators with Photos) -->
+    <div class="slider-indicators">
+        <div class="indicator active" data-index="0">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=200&q=80" alt="Slide 1 Thumbnail">
+        </div>
+        <div class="indicator" data-index="1">
+            <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=200&q=80" alt="Slide 2 Thumbnail">
+        </div>
+        <div class="indicator" data-index="2">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=200&q=80" alt="Slide 3 Thumbnail">
+        </div>
+        <div class="indicator" data-index="3">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=200&q=80" alt="Slide 4 Thumbnail">
+        </div>
+        <div class="indicator" data-index="4">
+            <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=200&q=80" alt="Slide 5 Thumbnail">
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- ============================================================
+     HABERLER SECTION
+     ============================================================ -->
+<section class="news-section" id="haberler">
+    <div class="news-container">
+        <h2 class="news-section-title">HABERLER</h2>
+
+        <div class="news-grid">
+            <!-- Haber 1 -->
+            <a href="#" class="news-card">
+                <div class="news-card-img-wrapper">
+                    <span class="news-card-category">Akademik</span>
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Haber 1" class="news-card-img">
+                    <div class="news-card-overlay">
+                        <span class="news-detail-btn"><i class="fas fa-search-plus"></i> Detaylı Bilgi</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-date-badge">
+                        <span class="news-date-day">28</span>
+                        <span class="news-date-month">Tem</span>
+                        <span class="news-date-time"><i class="fas fa-clock"></i> 10:30</span>
+                    </div>
+                    <div class="news-card-text">
+                        <h3 class="news-card-title">Yalova Üniversitesi TÜBİTAK Proje Başarısıyla Dikkat Çekiyor</h3>
+                        <p class="news-card-desc">Üniversitemizin Mühendislik Fakültesi'nde yürütülen TÜBİTAK destekli proje başarıyla tamamlandı.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Haber 2 -->
+            <a href="#" class="news-card">
+                <div class="news-card-img-wrapper">
+                    <span class="news-card-category">Etkinlik</span>
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80" alt="Haber 2" class="news-card-img">
+                    <div class="news-card-overlay">
+                        <span class="news-detail-btn"><i class="fas fa-search-plus"></i> Detaylı Bilgi</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-date-badge">
+                        <span class="news-date-day">25</span>
+                        <span class="news-date-month">Tem</span>
+                        <span class="news-date-time"><i class="fas fa-clock"></i> 14:00</span>
+                    </div>
+                    <div class="news-card-text">
+                        <h3 class="news-card-title">Uluslararası Sürdürülebilirlik Kongresi Yalova'da Düzenlendi</h3>
+                        <p class="news-card-desc">30'dan fazla ülkeden akademisyenlerin katıldığı kongre kampüsümüzde gerçekleştirildi.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Haber 3 -->
+            <a href="#" class="news-card">
+                <div class="news-card-img-wrapper">
+                    <span class="news-card-category">Kampüs</span>
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Haber 3" class="news-card-img">
+                    <div class="news-card-overlay">
+                        <span class="news-detail-btn"><i class="fas fa-search-plus"></i> Detaylı Bilgi</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-date-badge">
+                        <span class="news-date-day">22</span>
+                        <span class="news-date-month">Tem</span>
+                        <span class="news-date-time"><i class="fas fa-clock"></i> 09:15</span>
+                    </div>
+                    <div class="news-card-text">
+                        <h3 class="news-card-title">Yeni Kütüphane Binası Açılış Töreni İle Hizmete Girdi</h3>
+                        <p class="news-card-desc">Modern mimarisiyle dikkat çeken yeni kütüphane binası öğrencilerin hizmetine sunuldu.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Haber 4 -->
+            <a href="#" class="news-card">
+                <div class="news-card-img-wrapper">
+                    <span class="news-card-category">Spor</span>
+                    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80" alt="Haber 4" class="news-card-img">
+                    <div class="news-card-overlay">
+                        <span class="news-detail-btn"><i class="fas fa-search-plus"></i> Detaylı Bilgi</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-date-badge">
+                        <span class="news-date-day">18</span>
+                        <span class="news-date-month">Tem</span>
+                        <span class="news-date-time"><i class="fas fa-clock"></i> 16:45</span>
+                    </div>
+                    <div class="news-card-text">
+                        <h3 class="news-card-title">Üniversiteler Arası Yüzme Şampiyonasında Dereceye Giren Sporcularımız</h3>
+                        <p class="news-card-desc">Spor kulübümüz yüzme branşında 3 altın, 2 gümüş madalya ile büyük başarı elde etti.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="news-btn-wrapper">
+            <a href="tum-haberler.html" class="btn-all-news">Tüm Haberler <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ETKİNLİKLER VE AKADEMİK TAKVİM BÖLÜMÜ (BTÜ Style)
+     ============================================================ -->
+<section class="events-section" id="etkinlikler">
+    <div class="container">
+        <div class="events-container">
+            <!-- Sol: Takvim -->
+            <div class="events-left">
+                <div class="calendar-header">
+                    <h3>Etkinlikler ve Akademik Takvim</h3>
+                    <div class="calendar-nav">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>Temmuz 2026</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day-name">PT</div>
+                    <div class="calendar-day-name">SA</div>
+                    <div class="calendar-day-name">ÇA</div>
+                    <div class="calendar-day-name">PE</div>
+                    <div class="calendar-day-name">CU</div>
+                    <div class="calendar-day-name">CT</div>
+                    <div class="calendar-day-name">PZ</div>
+                    
+                    <!-- Satır 1 -->
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    
+                    <!-- Satır 2 -->
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day">8</div>
+                    <div class="calendar-day">9</div>
+                    <div class="calendar-day">10</div>
+                    <div class="calendar-day">11</div>
+                    <div class="calendar-day">12</div>
+                    
+                    <!-- Satır 3 -->
+                    <div class="calendar-day">13</div>
+                    <div class="calendar-day">14</div>
+                    <div class="calendar-day">15</div>
+                    <div class="calendar-day">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day">18</div>
+                    <div class="calendar-day">19</div>
+                    
+                    <!-- Satır 4 -->
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day">22</div>
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day">25</div>
+                    <div class="calendar-day">26</div>
+                    
+                    <!-- Satır 5 -->
+                    <div class="calendar-day">27</div>
+                    <div class="calendar-day today">28</div>
+                    <div class="calendar-day">29</div>
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                </div>
+            </div>
+
+            <!-- Sağ: Yaklaşan Etkinlikler -->
+            <div class="events-right">
+                <div class="upcoming-header">
+                    <h3><i class="far fa-calendar-alt"></i> Yaklaşan Etkinlikler</h3>
+                    <div class="event-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot etkinlik"></div> Etkinlik
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot akademik"></div> Akademik Takvim
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-list">
+                    <!-- Etkinlik Öğesi -->
+                    <div class="event-item type-akademik">
+                        <div class="event-date">28 Temmuz</div>
+                        <div class="event-title">Lisans Programlarında Azami Öğrenim Süresi Sonunda Mezun Olamayan Öğrencilere Yapılacak 1. Ek Sınavlar</div>
+                        <p class="event-desc">Lisans</p>
+                    </div>
+                    
+                    <!-- Etkinlik Öğesi -->
+                    <div class="event-item type-etkinlik">
+                        <div class="event-date">28 Temmuz / 09:00 - 17:00</div>
+                        <div class="event-title">Yalova Üniversitesi Tercih Günleri</div>
+                        <p class="event-desc">Merkez Yerleşke Öğrenci Merkezi</p>
+                    </div>
+                    
+                    <!-- Etkinlik Öğesi -->
+                    <div class="event-item type-akademik">
+                        <div class="event-date">29 Temmuz</div>
+                        <div class="event-title">Lisans Programlarında Azami Öğrenim Süresi Sonunda Mezun Olamayan Öğrencilere Yapılacak 2. Ek Sınavlar</div>
+                        <p class="event-desc">Lisans</p>
+                    </div>
+                    
+                    <!-- Etkinlik Öğesi -->
+                    <div class="event-item type-etkinlik">
+                        <div class="event-date">05 Ağustos / 14:00</div>
+                        <div class="event-title">Uluslararası Öğrenci Oryantasyon Programı</div>
+                        <p class="event-desc">Rektörlük Konferans Salonu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     DUYURULAR BÖLÜMÜ (BTÜ Style)
+     ============================================================ -->
+<section class="announcements-section" id="duyurular">
+    <div class="container">
+        <div class="announcements-container">
+            <!-- Full Width Announcements -->
+            <div class="ann-right">
+                <div class="ann-tabs" id="duyuruTabs">
+                    <span class="ann-tab active" data-target="duyuru-genel"><span class="slash">/</span> Duyurular</span>
+                    <span class="ann-tab" data-target="duyuru-ogrenci"><span class="slash">/</span> Öğrenci</span>
+                    <span class="ann-tab" data-target="duyuru-personel"><span class="slash">/</span> Personel</span>
+                </div>
+                
+                <div class="ann-list-container">
+                    <!-- Tab Content: Genel -->
+                    <div class="ann-list active" id="duyuru-genel">
+
+                                            <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">28.07.2026</span>
+                                <h4 class="ann-title">2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı Yüksek Lisans Öğrencisi Alım İlanı</h4>
+                            </div>
+                        </a>
+                    <div class="ann-marquee-wrapper">
+                        <div class="ann-marquee">
+                            
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">28.07.2026</span>
+                                <h4 class="ann-title">2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı Doktora Öğrencisi Alım İlanı</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">25.07.2026</span>
+                                <h4 class="ann-title">2025-2026 Bahar Yarıyılı Ek Sınav 1 Başvuruları</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">24.07.2026</span>
+                                <h4 class="ann-title">YKS Yerleştirme Sonuçlarına Göre Kayıt Kılavuzu</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">22.07.2026</span>
+                                <h4 class="ann-title">Yabancı Dil Zorunlu Hazırlık Sınıfı Muafiyet Sınavı (YDMS)</h4>
+                            </div>
+                        </a>
+                            
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">28.07.2026</span>
+                                <h4 class="ann-title">2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı Doktora Öğrencisi Alım İlanı</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">25.07.2026</span>
+                                <h4 class="ann-title">2025-2026 Bahar Yarıyılı Ek Sınav 1 Başvuruları</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">24.07.2026</span>
+                                <h4 class="ann-title">YKS Yerleştirme Sonuçlarına Göre Kayıt Kılavuzu</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">22.07.2026</span>
+                                <h4 class="ann-title">Yabancı Dil Zorunlu Hazırlık Sınıfı Muafiyet Sınavı (YDMS)</h4>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                    </div>
+                    
+                    <!-- Tab Content: Öğrenci -->
+                    <div class="ann-list" id="duyuru-ogrenci">
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">20.07.2026</span>
+                                <h4 class="ann-title">Yaz Okulu Ders Programları Hakkında Güncelleme</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">15.07.2026</span>
+                                <h4 class="ann-title">Staj Defteri Teslim Tarihleri Uzatıldı</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">12.07.2026</span>
+                                <h4 class="ann-title">2026-2027 Eğitim-Öğretim Yılı Çift Anadal / Yandal Başvuruları</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">10.07.2026</span>
+                                <h4 class="ann-title">Öğrenci Kimlik Kartları Teslim Takvimi</h4>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Tab Content: Personel -->
+                    <div class="ann-list" id="duyuru-personel">
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">21.07.2026</span>
+                                <h4 class="ann-title">Akademik Personel Yurt Dışı Görevlendirme Süreçleri</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">18.07.2026</span>
+                                <h4 class="ann-title">Hizmet İçi Eğitim: Yeni Personel Otomasyonu Kullanımı</h4>
+                            </div>
+                        </a>
+                        <a href="#" class="ann-item">
+                            <i class="fas fa-bullhorn ann-icon"></i>
+                            <div class="ann-content">
+                                <span class="ann-date">15.07.2026</span>
+                                <h4 class="ann-title">Lojman Tahsis Komisyonu Değerlendirme Sonuçları</h4>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#" class="btn-show-all">TÜMÜNÜ GÖSTER</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     GALERİ BÖLÜMÜ
+     ============================================================ -->
+<section class="gallery-section" id="galeri">
+    <div class="gallery-header">
+        <h2 class="gallery-title">Fotoğraf Galerisi</h2>
+    </div>
+    <div class="gallery-track-wrapper">
+        <div class="gallery-track">
+            <!-- Set 1 -->
+            <div class="gallery-card">
+                <img src="images/galeri1.jpg" alt="Galeri 1">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri2.jpg" alt="Galeri 2">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri3.jpg" alt="Galeri 3">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri4.jpg" alt="Galeri 4">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri5.jpg" alt="Galeri 5">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <!-- Set 2 (duplicate for seamless loop) -->
+            <div class="gallery-card">
+                <img src="images/galeri1.jpg" alt="Galeri 1">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri2.jpg" alt="Galeri 2">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri3.jpg" alt="Galeri 3">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri4.jpg" alt="Galeri 4">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/galeri5.jpg" alt="Galeri 5">
+                <div class="gallery-card-overlay"><span><i class="fas fa-search-plus"></i> Görüntüle</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="gallery-btn-wrapper">
+        <a href="tum-fotograflar.html" class="btn-all-photos">Tüm Fotoğraflar <i class="fas fa-arrow-right"></i></a>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SAYILARLA YALOVA ÜNİVERSİTESİ (Dinamik Dairesel İlerleme / Gauge)
+     ============================================================ -->
+<section class="stats-section gauge-theme" id="statsSection">
+    <div class="container stats-container">
+        <h2 class="stats-title">Sayılarla Yalova Üniversitesi</h2>
+        
+        <div class="stats-grid">
+            
+            <div class="stat-gauge-card">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                        <circle class="gauge-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="gauge-progress" cx="60" cy="60" r="54" style="--dash-val: 339; stroke-dasharray: 339; stroke-dashoffset: 339;"></circle>
+                    </svg>
+                    <div class="gauge-content">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="stat-number" data-target="18500">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">ÖĞRENCİ SAYISI</div>
+            </div>
+
+            <div class="stat-gauge-card">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                        <circle class="gauge-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="gauge-progress" cx="60" cy="60" r="54" style="--dash-val: 339; stroke-dasharray: 339; stroke-dashoffset: 339;"></circle>
+                    </svg>
+                    <div class="gauge-content">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div class="stat-number" data-target="650">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">AKADEMİK PERSONEL</div>
+            </div>
+
+            <div class="stat-gauge-card">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                        <circle class="gauge-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="gauge-progress" cx="60" cy="60" r="54" style="--dash-val: 339; stroke-dasharray: 339; stroke-dashoffset: 339;"></circle>
+                    </svg>
+                    <div class="gauge-content">
+                        <i class="fas fa-university"></i>
+                        <div class="stat-number" data-target="14">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">FAKÜLTE VE YÜKSEKOKUL</div>
+            </div>
+
+            <div class="stat-gauge-card">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                        <circle class="gauge-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="gauge-progress" cx="60" cy="60" r="54" style="--dash-val: 339; stroke-dasharray: 339; stroke-dashoffset: 339;"></circle>
+                    </svg>
+                    <div class="gauge-content">
+                        <i class="fas fa-award"></i>
+                        <div class="stat-number" data-target="45000">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">MEZUN SAYISI</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Overlay -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+    <img src="" alt="Galeri" id="lightboxImg">
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<!-- ============================================================
+     HIZLI ERİŞİM OVERLAY
+     ============================================================ -->
+<div class="quick-access-overlay" id="quickAccessOverlay">
+    <!-- Backdrop to close when clicked outside -->
+    <div class="qa-backdrop" id="qaBackdrop"></div>
+    
+    <!-- Right sliding panel -->
+    <div class="qa-panel">
+        <div class="quick-access-close" id="quickAccessClose"><i class="fas fa-times"></i></div>
+        
+        <div class="qa-sidebar">
+            <h3 class="qa-logo">Yalova Üniversitesi<br><strong>HIZLI ERİŞİM</strong></h3>
+            
+            <div class="qa-pills">
+                <a href="#" class="qa-pill">Sayılarla Yalova</a>
+                <a href="#" class="qa-pill">Kampüs</a>
+                <a href="#" class="qa-pill">Tanıtım</a>
+                <a href="#" class="qa-pill">Üniversiteye Kayıt</a>
+                <a href="#" class="qa-pill">Destek</a>
+                <a href="#" class="qa-pill">Personel Rehberi</a>
+                <a href="#" class="qa-pill">E-Posta</a>
+            </div>
+            
+            <div class="qa-contact">
+                <p>bilgi@yalova.edu.tr</p>
+                <h4>0 226 815 50 00</h4>
+                <div class="qa-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="qa-content">
+            <div class="qa-tabs">
+                <button class="qa-tab active" data-target="gridAkademik"><i class="fas fa-university"></i> AKADEMİK</button>
+                <button class="qa-tab" data-target="gridOgrenci"><i class="fas fa-user-graduate"></i> ÖĞRENCİ</button>
+                <button class="qa-tab" data-target="gridIdari"><i class="fas fa-users"></i> GENEL & İDARİ</button>
+            </div>
+            
+            <div class="qa-grid-container">
+                <!-- AKADEMİK -->
+                <div class="qa-grid active" id="gridAkademik">
+                    <a href="#" class="qa-card"><i class="fas fa-file-signature"></i><span>Akademik İş Başvuruları</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-microscope"></i><span>Bilimsel Araştırma Projeleri</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-users-cog"></i><span>Kurul ve Komisyonlar</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-book"></i><span>Yönetmelik ve Yönergeler</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-edit"></i><span>Formlar</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-calendar-alt"></i><span>Akademik Takvim</span></a>
+                </div>
+                
+                <!-- ÖĞRENCİ -->
+                <div class="qa-grid" id="gridOgrenci">
+                    <a href="#" class="qa-card"><i class="fas fa-id-card"></i><span>Öğrenci Bilgi Sistemi (ÖBS)</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-chalkboard-teacher"></i><span>Ders Programları</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-utensils"></i><span>Yemekhane Menüsü</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-bus"></i><span>Ulaşım / Servis Saatleri</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-laptop-house"></i><span>Uzaktan Eğitim Sistemi</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-futbol"></i><span>Öğrenci Toplulukları</span></a>
+                </div>
+                
+                <!-- GENEL & İDARİ -->
+                <div class="qa-grid" id="gridIdari">
+                    <a href="#" class="qa-card"><i class="fas fa-file-invoice"></i><span>EBYS (Elektronik Belge)</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-briefcase"></i><span>İnsan Kaynakları</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-building"></i><span>Yapı İşleri ve Teknik</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-shield-alt"></i><span>Güvenlik Müdürlüğü</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-laptop-medical"></i><span>Bilgi İşlem Desteği</span></a>
+                    <a href="#" class="qa-card"><i class="fas fa-wallet"></i><span>Satınalma / İhaleler</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+    <div class="container footer-top">
+        <div class="row">
+            <!-- Brand Column -->
+            <div class="col-lg-4 col-md-6 footer-col">
+                <div class="footer-brand">
+                    <div class="footer-logo-container">
+                        <img src="images/yeni_logo_transparent.png" alt="Yalova Üniversitesi Logosu" class="footer-logo">
+                        <h2>Yalova<br>Üniversitesi</h2>
+                    </div>
+                    <p>Yalova Üniversitesi, yenilikçi vizyonu, güçlü akademik kadrosu ve modern kampüsü ile geleceğin liderlerini yetiştirmeyi hedefleyen dinamik bir yükseköğretim kurumudur.</p>
+
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 footer-col">
+                <h4 class="footer-title">Hızlı Bağlantılar</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Anasayfa</a></li>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Aday Öğrenci</a></li>
+                    <li><a href="#">Akademik Takvim</a></li>
+                    <li><a href="#">Duyurular</a></li>
+                    <li><a href="#">İletişim</a></li>
+                </ul>
+            </div>
+
+            <!-- Academic Links -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h4 class="footer-title">Akademik</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Fakülteler</a></li>
+                    <li><a href="#">Enstitüler</a></li>
+                    <li><a href="#">Yüksekokullar</a></li>
+                    <li><a href="#">Meslek Yüksekokulları</a></li>
+                    <li><a href="#">Araştırma Merkezleri</a></li>
+                    <li><a href="#">Kütüphane</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h4 class="footer-title">İletişim</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Merkez Yerleşke, Çınarcık Yolu 77200 Merkez / YALOVA</div>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>0 (226) 815 50 00</div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>bilgi@yalova.edu.tr</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2026 Yalova Üniversitesi. Tüm Hakları Saklıdır.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js?v=11"></script>
+
+<!-- ============================================================
+     SHARE OVERLAY (Boğaziçi Style for Yalova)
+     ============================================================ -->
+<div class="share-overlay" id="shareOverlay">
+    <button class="share-close" id="shareClose"><i class="fas fa-times"></i></button>
+    <div class="share-content">
+        <!-- Social Icons -->
+        <div class="share-socials">
+            <a href="#" class="share-social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="share-social-icon"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="share-social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="share-social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="share-social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <!-- Phone Number -->
+        <div class="share-phone">
+            <i class="fas fa-headset"></i> 0 226 815 50 00
+        </div>
+        
+        <!-- Address & Contact Info -->
+        <div class="share-contact-info">
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i> Yalova Üniversitesi, Merkez / Yalova
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> bilgi@yalova.edu.tr
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope-open-text"></i> yalova.universitesi@hs01.kep.tr
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Scroll To Top -->
+<button id="scrollTopBtn" class="scroll-top-btn" title="En Üste Çık"><i class="fas fa-arrow-up"></i></button>
+
+</body>
+</html>

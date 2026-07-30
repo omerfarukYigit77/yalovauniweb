@@ -1,0 +1,240 @@
+/* ============================================================
+   EVENTS & ACADEMIC CALENDAR SECTION (BTÜ Style)
+   ============================================================ */
+.events-section {
+    padding: 60px 0;
+    background: #fff;
+}
+
+.events-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* LEFT COLUMN - CALENDAR */
+.events-left {
+    flex: 1;
+    background: radial-gradient(rgba(255, 255, 255, 0.15) 2px, transparent 2px), linear-gradient(135deg, var(--yu-teal) 0%, var(--yu-teal-deep) 100%);
+    background-size: 30px 30px, auto;
+    color: white;
+    padding: 40px;
+    position: relative;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.calendar-header h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.calendar-nav i {
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.calendar-nav i:hover {
+    opacity: 1;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-day-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.calendar-day:hover {
+    background: rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+.calendar-day.empty {
+    background: transparent;
+    cursor: default;
+}
+
+.calendar-day.empty:hover {
+    transform: none;
+}
+
+.calendar-day.today {
+    background: var(--yu-crimson);
+    color: white;
+    box-shadow: 0 4px 10px rgba(167, 28, 61, 0.4);
+}
+
+/* RIGHT COLUMN - UPCOMING EVENTS */
+.events-right {
+    flex: 1.2;
+    background: #eef2f5;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.upcoming-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.upcoming-header h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--yu-navy);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.upcoming-header h3 i {
+    color: var(--yu-teal);
+    font-size: 20px;
+}
+
+.event-legend {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot.etkinlik { background: var(--yu-teal); }
+.legend-dot.akademik { background: var(--yu-crimson); }
+
+/* Timeline List */
+.event-list {
+    flex: 1;
+    position: relative;
+    padding-left: 15px;
+    border-left: 2px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+/* Custom Scrollbar for Event List */
+.event-list::-webkit-scrollbar {
+    width: 6px;
+}
+.event-list::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+}
+.event-list::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.15);
+    border-radius: 10px;
+}
+
+.event-item {
+    position: relative;
+}
+
+/* Timeline Dot */
+.event-item::before {
+    content: '';
+    position: absolute;
+    left: -22px; /* Center on border */
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+    border: 2px solid #eef2f5;
+}
+
+.event-item.type-etkinlik::before { background: var(--yu-teal); }
+.event-item.type-akademik::before { background: var(--yu-crimson); }
+
+.event-date {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.event-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--yu-navy);
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.event-desc {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+@media (max-width: 991px) {
+    .events-container {
+        flex-direction: column;
+    }
+    .events-left, .events-right {
+        flex: none;
+        width: 100%;
+    }
+}
+
+.calendar-day.active { background: rgba(255, 255, 255, 0.4); box-shadow: inset 0 0 0 2px white; }

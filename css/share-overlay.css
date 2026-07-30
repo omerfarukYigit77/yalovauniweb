@@ -1,0 +1,136 @@
+/* ============================================================
+   SHARE OVERLAY (Boğaziçi Style)
+   ============================================================ */
+.share-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(14, 74, 82, 0.95); /* Deep teal translucent */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.share-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.share-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.share-close:hover {
+    transform: rotate(90deg);
+}
+
+.share-content {
+    text-align: center;
+    color: white;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 20px;
+    transform: translateY(30px);
+    transition: transform 0.5s ease;
+}
+
+.share-overlay.active .share-content {
+    transform: translateY(0);
+}
+
+.share-socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.share-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.share-social-icon:hover {
+    background: var(--yu-crimson);
+    transform: scale(1.1);
+    color: white;
+}
+
+.share-phone {
+    font-size: 54px;
+    font-weight: 800;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-family: var(--font-primary);
+}
+
+.share-phone i {
+    font-size: 48px;
+    opacity: 0.9;
+}
+
+.share-contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 15px;
+    font-weight: 500;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+}
+
+.contact-item i {
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .share-phone {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    .share-social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    .share-contact-info {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+}

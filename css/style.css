@@ -1,0 +1,22 @@
+/* ============================================================
+   YALOVA ÜNİVERSİTESİ — Ana Stil Dosyası
+   ============================================================ */
+
+@import url('variables.css');
+@import url('base.css');
+@import url('topbar.css');
+@import url('navbar.css');
+@import url('megamenu.css');
+@import url('mobile.css');
+@import url('hero.css');
+@import url('responsive.css');
+@import url('quickmenu.css');
+@import url('news.css');
+@import url('events.css');
+@import url('share-overlay.css');
+@import url('announcements.css');
+@import url('gallery.css');
+@import url('stats.css');
+@import url('footer.css');
+
+@import url('scrolltop.css');

@@ -1,0 +1,439 @@
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    height: var(--navbar-h);
+    background: var(--yu-teal-deep);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.4s var(--ease);
+    overflow: visible !important; /* Logomuzun taşması (çentik) için gerekli */
+}
+
+/* Alt gradient accent çizgisi */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        var(--yu-crimson) 0%, 
+        var(--yu-teal) 35%,
+        var(--yu-crimson) 65%, 
+        var(--yu-teal) 100%
+    );
+    z-index: 5;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, var(--yu-teal-deep) 0%, var(--yu-teal-dark) 50%, var(--yu-teal-deep) 100%);
+    height: 60px; /* Kompakt */
+    overflow: visible; /* Logo taşabilsin */
+}
+
+/* Scroll durumunda menü linklerini gizle, sadece logo ortada kalsın (Boğaziçi tarzı) */
+.navbar.scrolled .nav-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-menu {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.navbar-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ---------- NAV MENÜ ---------- */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+}
+
+.nav-left {
+    justify-content: flex-end;
+    padding-right: 70px; /* Logo için boşluk */
+}
+
+.nav-right {
+    justify-content: flex-start;
+    padding-left: 70px; /* Logo için boşluk */
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px; /* Boşluklar biraz azaltıldı ki Hızlı Menü butonu rahat sığsın */
+    font-size: 13px; /* Çok hafif küçültüldü */
+    font-weight: 600;
+    letter-spacing: 0.5px; /* Harf aralığı daraltıldı */
+    color: rgba(255, 255, 255, 0.88);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    position: relative;
+}
+
+/* Alt çizgi animasyonu */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--yu-teal);
+    border-radius: 2px;
+    transition: all 0.3s var(--ease);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover::after {
+    width: 50%;
+}
+
+/* Caret ikonu */
+.nav-caret {
+    font-size: 9px;
+    margin-left: 5px;
+    transition: transform 0.3s var(--ease);
+    opacity: 0.7;
+}
+
+.nav-item:hover > .nav-link .nav-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+/* ---------- LOGO (Çıkıntılı - Navbar'ın altından taşar) ---------- */
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1045; /* Topbar'ı bile aşsın diye yüksek */
+    position: absolute;
+    left: 50%;
+    top: 50%; /* Dikeyde tam ortala */
+    bottom: auto; 
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s var(--ease);
+    overflow: visible;
+    background: var(--yu-teal-deep);
+    border-radius: 50%;
+    padding: 8px; /* Kalkan (maske) */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-logo:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+.logo-img {
+    height: 115px;
+    width: auto;
+    object-fit: contain;
+    transition: all 0.4s var(--ease);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+    /* Logo navbar'ın altından taşacak */
+    position: relative;
+    top: 0;
+}
+
+.navbar.scrolled .logo-img {
+    height: 85px;
+    top: 0;
+}
+
+/* ========== SCROLL MENÜ — Soldan Açılan Side Panel (Boğaziçi tarzı) ========== */
+.scroll-side-panel-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s ease;
+}
+
+.scroll-side-panel-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-side-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 380px;
+    max-width: 85vw;
+    height: 100vh;
+    background: #fff;
+    z-index: 3001;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow-y: auto;
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-side-panel.open {
+    transform: translateX(0);
+}
+
+/* Panel Başlık */
+.side-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 3px solid #0f2c59;
+}
+
+.side-panel-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f2c59;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.side-panel-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #0f2c59;
+    background: transparent;
+    color: #0f2c59;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.side-panel-close:hover {
+    background: #0f2c59;
+    color: #fff;
+}
+
+/* Ana Menü Listesi */
+.side-panel-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.side-panel-item {
+    border-bottom: 1px solid #eee;
+}
+
+.side-panel-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f2c59;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.side-panel-link:hover {
+    background: #f0f4f8;
+    color: #a71c3d;
+}
+
+.side-panel-link .fa-chevron-down {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+    color: #999;
+}
+
+.side-panel-item.active .side-panel-link .fa-chevron-down {
+    transform: rotate(180deg);
+    color: #a71c3d;
+}
+
+.side-panel-item.active > .side-panel-link {
+    color: #a71c3d;
+    background: #f8f9fb;
+}
+
+/* Alt Menü (Accordion) */
+.side-panel-sub {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: #f8f9fb;
+}
+
+.side-panel-item.active .side-panel-sub {
+    max-height: 500px;
+}
+
+.side-panel-sub > a,
+.side-panel-nested-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px 10px 44px;
+    font-size: 13px;
+    color: #444;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.side-panel-sub > a:hover,
+.side-panel-nested-link:hover {
+    color: #a71c3d;
+    padding-left: 50px;
+    background: #eef2f7;
+}
+
+.side-panel-nested-link .fa-chevron-down {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+    color: #999;
+}
+
+.side-panel-nested-item.active > .side-panel-nested-link .fa-chevron-down {
+    transform: rotate(180deg);
+    color: #a71c3d;
+}
+
+.side-panel-nested-item.active > .side-panel-nested-link {
+    color: #a71c3d;
+    background: #eef2f7;
+}
+
+.side-panel-nested-sub {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: #eef2f7;
+}
+
+.side-panel-nested-item.active > .side-panel-nested-sub {
+    max-height: 500px;
+}
+
+.side-panel-nested-sub a {
+    display: block;
+    padding: 10px 24px 10px 64px;
+    font-size: 12px;
+    color: #555;
+    text-decoration: none;
+    border-bottom: 1px solid #e1e6eb;
+    transition: all 0.2s ease;
+}
+
+.side-panel-nested-sub a:hover {
+    color: #a71c3d;
+    padding-left: 70px;
+    background: #e4e9f0;
+}
+
+/* Scroll durumunda sol ve sağ tarafta MENÜ ve HIZLI MENÜ butonları */
+.navbar-scroll-left,
+.navbar-scroll-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none; /* Sadece scroll durumunda gösterilecek (JS ile) */
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-scroll-left {
+    left: 24px;
+}
+
+.navbar-scroll-right {
+    right: 24px;
+}
+
+.navbar.scrolled .navbar-scroll-left,
+.navbar.scrolled .navbar-scroll-right {
+    display: flex;
+}
+
+.btn-scroll-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-scroll-nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+    color: #fff;
+}
+
+.btn-scroll-search {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.btn-scroll-search:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+.navbar.scrolled .navbar-logo {
+    top: 100%; /* Çentik gibi aşağı sarkması için alt çizgiye hizala */
+}
