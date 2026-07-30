@@ -21,22 +21,22 @@
         display: none !important;
     }
 
-    /* Mobil brand bloğu görünür */
+    /* Ortadaki masaüstü logoyu mobilde gizle */
+    .navbar-logo {
+        display: none !important;
+    }
+
+    /* Mobil brand bloğu: tam genişlikte, logo sol - menü sağ */
     .mobile-navbar-brand {
         display: flex !important;
         align-items: center;
-        gap: 10px;
+        justify-content: space-between;
         position: absolute;
-        left: 12px;
+        left: 0;
+        right: 0;
         top: 50%;
         transform: translateY(-50%);
-    }
-
-    .mobile-toggle {
-        display: flex;
-        position: static;
-        transform: none;
-        flex-shrink: 0;
+        padding: 0 15px;
     }
 
     .mobile-logo-link {
@@ -47,7 +47,7 @@
     }
 
     .mobile-logo-img {
-        height: 40px;
+        height: 42px;
         width: auto;
     }
 
@@ -57,6 +57,29 @@
         font-weight: 700;
         line-height: 1.2;
         letter-spacing: 0.5px;
+    }
+
+    /* Sağdaki MENÜ butonu */
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1.5px solid rgba(255,255,255,0.5);
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 12px;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        transition: background 0.2s;
+    }
+    .mobile-menu-btn:hover {
+        background: rgba(255,255,255,0.15);
+    }
+    .mobile-menu-btn i {
+        font-size: 15px;
     }
 
     .mobile-menu {
