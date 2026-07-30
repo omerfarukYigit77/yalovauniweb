@@ -88,6 +88,7 @@
 
     .navbar-container {
         justify-content: center;
+        width: 100%;
     }
 
     .navbar-logo {
