@@ -4,6 +4,13 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
+    .topbar {
+        display: none !important;
+    }
+    :root { 
+        --topbar-h: 0px; 
+    }
+
     .nav-menu {
         display: none;
     }
@@ -29,30 +36,25 @@
 
 /* Mobil */
 @media (max-width: 640px) {
-    :root {
-        --topbar-h: 38px;
-        --navbar-h: 72px;
+    :root { 
+        --topbar-h: 0px; 
+        --navbar-h: 70px; 
     }
 
-    .topbar-link span {
-        display: none;
-    }
-
-    .topbar-link {
-        padding: 0 12px;
-        border-right: none;
-    }
-
-    .topbar-link i {
-        font-size: 14px;
+    .topbar {
+        display: none !important;
     }
 
     .logo-img {
-        height: 55px;
+        height: 60px !important;
     }
-
+    
     .navbar.scrolled .logo-img {
-        height: 48px;
+        height: 50px !important;
+    }
+    
+    .navbar-logo {
+        padding: 4px !important;
     }
 
     .hero {
@@ -76,16 +78,7 @@
 
 /* Küçük mobil */
 @media (max-width: 400px) {
-    .topbar-container {
-        padding: 0 12px;
-    }
-
     .navbar-container {
         padding: 0 16px;
-    }
-
-    .lang-btn {
-        padding: 3px 8px;
-        font-size: 10px;
     }
 }
