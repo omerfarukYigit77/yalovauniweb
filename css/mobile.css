@@ -77,3 +77,87 @@
 }
 /* Masaüstünde mobil brand gizli */
 .mobile-navbar-brand { display: none; }
+/* ============================================================
+   MOBİL ALT MENÜ ÇUBUĞU (BOTTOM NAVIGATION)
+   ============================================================ */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.08);
+    z-index: 1000;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    gap: 4px;
+    flex: 1;
+    transition: all 0.2s ease;
+}
+
+.bottom-nav-item i {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.bottom-nav-item:hover,
+.bottom-nav-item.active {
+    color: var(--yu-crimson);
+}
+
+/* Ortadaki taşan Hızlı Menü butonu */
+.bottom-nav-item.center-btn {
+    position: relative;
+    top: -20px;
+    color: var(--yu-crimson);
+}
+
+.bottom-nav-item.center-btn .center-btn-inner {
+    width: 56px;
+    height: 56px;
+    background: var(--yu-crimson);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(186, 12, 47, 0.3);
+    margin-bottom: 5px;
+    transition: transform 0.3s ease;
+    border: 4px solid #fff;
+}
+
+.bottom-nav-item.center-btn i {
+    font-size: 22px;
+    margin-bottom: 0;
+}
+
+.bottom-nav-item.center-btn:hover .center-btn-inner {
+    transform: scale(1.05);
+}
+
+/* Scroll Padding - Alt çubuk içeriğin üstüne gelmesin diye */
+@media (max-width: 1024px) {
+    .mobile-bottom-nav {
+        display: flex;
+    }
+    body {
+        padding-bottom: 70px;
+    }
+}

@@ -218,6 +218,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const mobileBottomQuickMenu = document.getElementById('mobileBottomQuickMenu');
+    if (mobileBottomQuickMenu && quickAccessOverlay) {
+        mobileBottomQuickMenu.addEventListener('click', (e) => {
+            e.preventDefault();
+            quickAccessOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    const mobileBottomSearch = document.getElementById('mobileBottomSearch');
+    if (mobileBottomSearch) {
+        mobileBottomSearch.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Search will be implemented later
+        });
+    }
+
 });
 
 // ==========================================
