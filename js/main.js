@@ -741,5 +741,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+        
+        const quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
+        quickReplyBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const text = e.target.textContent;
+                appendUserMessage(text);
+                
+                // Simulated replies for quick actions
+                setTimeout(() => {
+                    if (text === 'Akademik Takvim') {
+                        appendBotMessage('Güncel akademik takvime <a href="#" style="color:var(--yu-crimson); font-weight:bold;">buradan</a> ulaşabilirsiniz. 📅');
+                    } else if (text === 'Yemek Menüsü') {
+                        appendBotMessage('Aylık yemek menüsü SKS Daire Başkanlığı sayfasında yayınlanmaktadır. Afiyet olsun! 🍽️');
+                    } else if (text === 'OBS Giriş') {
+                        appendBotMessage('Öğrenci Bilgi Sistemine (OBS) giriş yapmak için <a href="#" style="color:var(--yu-crimson); font-weight:bold;">tıklayın</a>. 💻');
+                    } else if (text === 'İletişim') {
+                        appendBotMessage('Bize 0 (226) 815 50 00 numarasından veya bilgi@yalova.edu.tr adresinden ulaşabilirsiniz. 📞');
+                    }
+                }, 800);
+            });
+        });
     }
 });

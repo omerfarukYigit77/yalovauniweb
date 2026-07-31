@@ -294,3 +294,29 @@
         right: 20px;
     }
 }
+
+/* Quick Replies */
+.chatbot-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: -5px;
+    padding-left: 45px; /* Hizalamayı bot mesajına göre ayarlamak için */
+}
+
+.quick-reply-btn {
+    background: #f1f5f9;
+    color: var(--yu-teal);
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-reply-btn:hover {
+    background: var(--yu-teal);
+    color: #fff;
+    border-color: var(--yu-teal);
+}
