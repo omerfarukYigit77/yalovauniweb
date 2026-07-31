@@ -1,0 +1,218 @@
+/* ============================================================
+   ACCESSIBILITY MENU CSS
+   ============================================================ */
+
+/* Floating Button */
+.access-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: #0056b3;
+    color: #ffffff;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2500;
+    transition: transform 0.3s;
+}
+
+.access-btn:hover {
+    transform: scale(1.1);
+    background: #004494;
+}
+
+/* Accessibility Panel */
+.access-panel {
+    position: fixed;
+    bottom: 100px;
+    left: 30px;
+    width: 320px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 2500;
+    overflow: hidden;
+    transform: scale(0);
+    transform-origin: bottom left;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Inter', sans-serif;
+}
+
+.access-panel.open {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.access-header {
+    background: #0056b3;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.access-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.access-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.access-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.access-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.access-item i {
+    font-size: 24px;
+    color: #0056b3;
+}
+
+.access-item span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.access-item:hover, .access-item.active {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.access-item:hover i, .access-item.active i,
+.access-item:hover span, .access-item.active span {
+    color: #ffffff;
+}
+
+.access-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.access-reset {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.access-reset:hover {
+    background: #dc2626;
+}
+
+/* ============================================================
+   ACCESSIBILITY CLASSES (Applied to Body)
+   ============================================================ */
+
+/* 1. Large Text */
+body.acc-large-text {
+    font-size: 120% !important;
+}
+
+body.acc-large-text h1 { font-size: 130% !important; }
+body.acc-large-text h2 { font-size: 130% !important; }
+body.acc-large-text h3 { font-size: 130% !important; }
+body.acc-large-text p, body.acc-large-text a, body.acc-large-text span { font-size: 110% !important; }
+
+/* 2. High Contrast */
+body.acc-high-contrast {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+}
+
+body.acc-high-contrast * {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+}
+
+body.acc-high-contrast img, body.acc-high-contrast video {
+    filter: contrast(150%) !important;
+}
+
+/* 3. Grayscale (Backdrop Filter overlay to prevent fixed position bugs) */
+body.acc-grayscale::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: grayscale(100%);
+    -webkit-backdrop-filter: grayscale(100%);
+    pointer-events: none; /* Tıklamaların alt katmana geçmesini sağlar */
+    z-index: 2000; /* Diğer sabit elementlerin altında veya üstünde ayarlanabilir */
+}
+
+/* 4. Highlight Links */
+body.acc-highlight-links a {
+    text-decoration: underline !important;
+    text-decoration-color: #ffff00 !important;
+    text-decoration-thickness: 3px !important;
+    background-color: #000 !important;
+    color: #ffff00 !important;
+    padding: 2px !important;
+}
+
+/* 5. Dyslexia Font */
+body.acc-dyslexia * {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.8 !important;
+}
+
+@media (max-width: 768px) {
+    .access-btn {
+        bottom: 90px;
+        left: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    .access-panel {
+        bottom: 150px;
+        left: 10px;
+        width: calc(100vw - 20px);
+    }
+}

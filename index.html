@@ -18,8 +18,9 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=87">
-    <link rel="stylesheet" href="css/chatbot.css?v=87">
+    <link rel="stylesheet" href="css/style.css?v=89">
+    <link rel="stylesheet" href="css/chatbot.css?v=89">
+    <link rel="stylesheet" href="css/accessibility.css?v=90">
 </head>
 <body>
 
@@ -1257,6 +1258,51 @@
         </div>
     </div>
 </div>
+<!-- ============================================================
+     ACCESSIBILITY MENU
+     ============================================================ -->
+<!-- Accessibility Button -->
+<button class="access-btn" id="accessBtn" aria-label="Erişilebilirlik Menüsü" title="Erişilebilirlik (Accessibility)">
+    <i class="fab fa-accessible-icon"></i>
+</button>
 
+<!-- Accessibility Panel -->
+<div class="access-panel" id="accessPanel">
+    <div class="access-header">
+        <h4><i class="fab fa-accessible-icon"></i> Erişilebilirlik</h4>
+        <button class="access-close" id="accessClose"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="access-body">
+        <div class="access-item" data-action="large-text">
+            <i class="fas fa-search-plus"></i>
+            <span>Büyük Metin</span>
+        </div>
+        <div class="access-item" data-action="high-contrast">
+            <i class="fas fa-adjust"></i>
+            <span>Yüksek Kontrast</span>
+        </div>
+        <div class="access-item" data-action="grayscale">
+            <i class="fas fa-tint-slash"></i>
+            <span>Gri Tonlama</span>
+        </div>
+        <div class="access-item" data-action="highlight-links">
+            <i class="fas fa-underline"></i>
+            <span>Linkleri Vurgula</span>
+        </div>
+        <div class="access-item" data-action="dyslexia" style="grid-column: span 2;">
+            <i class="fas fa-font"></i>
+            <span>Disleksi Dostu Font</span>
+        </div>
+    </div>
+    
+    <div class="access-footer">
+        <button class="access-reset" id="accessReset">Tüm Ayarları Sıfırla</button>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="js/accessibility.js?v=89"></script>
+<script src="js/main.js?v=89"></script>
 </body>
 </html>
