@@ -19,6 +19,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css?v=85">
+    <link rel="stylesheet" href="css/chatbot.css?v=86">
 </head>
 <body>
 
@@ -1211,7 +1212,46 @@
     </a>
 </nav>
 
+<!-- ============================================================
+     MASCOT CHATBOT
+     ============================================================ -->
+<div class="chatbot-container">
+    <!-- Chatbot Button -->
+    <button class="chatbot-btn" id="chatbotBtn" aria-label="Asistan ile Sohbet Et">
+        <img src="images/mascot.png" alt="Yalova Asistan" class="chatbot-mascot-img">
+        <span class="chatbot-badge">1</span>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <img src="images/mascot.png" alt="Yalova Asistan">
+                <div>
+                    <h4>YÜ-Bot</h4>
+                    <p>Çevrimiçi</p>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-msg bot-msg">
+                <img src="images/mascot.png" alt="YÜ-Bot" class="msg-avatar">
+                <div class="msg-bubble">
+                    Merhaba! Ben YÜ-Bot, Yalova Üniversitesi sanal asistanıyım. Sana nasıl yardımcı olabilirim? 🎓
+                </div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Bir soru sorun..." autocomplete="off">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
 <!-- JavaScript -->
-<script src="js/main.js?v=84"></script>
+<script src="js/main.js?v=86"></script>
 </body>
 </html>

@@ -669,3 +669,77 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// ==========================================
+// MASCOT CHATBOT LOGIC
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const chatbotBtn = document.getElementById('chatbotBtn');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotSend = document.getElementById('chatbotSend');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const badge = document.querySelector('.chatbot-badge');
+
+    if (chatbotBtn && chatbotWindow) {
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.classList.add('open');
+            if (badge) badge.style.display = 'none'; // Hide badge when opened
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('open');
+        });
+        
+        function appendUserMessage(text) {
+            const msgHtml = `
+                <div class="chat-msg user-msg">
+                    <div class="msg-bubble">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            chatbotMessages.insertAdjacentHTML('beforeend', msgHtml);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function appendBotMessage(text) {
+            const msgHtml = `
+                <div class="chat-msg bot-msg">
+                    <img src="images/mascot.png" alt="YÜ-Bot" class="msg-avatar">
+                    <div class="msg-bubble">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            chatbotMessages.insertAdjacentHTML('beforeend', msgHtml);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function handleSend() {
+            const text = chatbotInput.value.trim();
+            if (text) {
+                appendUserMessage(text);
+                chatbotInput.value = '';
+                
+                // Simulate bot typing and reply
+                setTimeout(() => {
+                    appendBotMessage('Harika bir soru! Bunu öğrenmek için öğrenci işleri sayfasını ziyaret edebilirsin. Başka nasıl yardımcı olabilirim? 🎓');
+                }, 1000);
+            }
+        }
+
+        if (chatbotSend) {
+            chatbotSend.addEventListener('click', handleSend);
+        }
+
+        if (chatbotInput) {
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSend();
+                }
+            });
+        }
+    }
+});
