@@ -3,11 +3,12 @@
    Navbar scroll, mobil menü ve dil değiştirme
    ============================================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
 
     // ---- SCROLL NAVBAR EFECT ----
     const navbar = document.getElementById('navbar');
     const topbar = document.getElementById('topbar');
+    if (!navbar || !topbar) return;
 
     const handleScroll = () => {
         const scrollY = window.scrollY;
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     topbar.style.transition = 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
     navbar.style.transition = 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    if (window) window.addEventListener('scroll', handleScroll, { passive: true });
 
 
     // ---- MOBİL MENÜ ----
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobileMenu');
 
     if (mobileToggle && mobileMenu) {
-        mobileToggle.addEventListener('click', () => {
+        if (mobileToggle) mobileToggle.addEventListener('click', () => {
             mobileToggle.classList.toggle('active');
             mobileMenu.classList.toggle('open');
 
@@ -51,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Menü linklerine tıklayınca kapat
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
+            if (link) link.addEventListener('click', () => {
                 mobileToggle.classList.remove('active');
                 mobileMenu.classList.remove('open');
                 document.body.style.overflow = '';
@@ -64,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const langBtns = document.querySelectorAll('.lang-btn');
 
     langBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        if (btn) btn.addEventListener('click', () => {
             langBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
@@ -79,12 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.nav-link');
 
     navLinks.forEach(link => {
-        link.addEventListener('mouseenter', function() {
+        if (link) link.addEventListener('mouseenter', function() {
             // Hafif paralaks efekti
             this.style.transform = 'translateY(-1px)';
         });
 
-        link.addEventListener('mouseleave', function() {
+        if (link) link.addEventListener('mouseleave', function() {
             this.style.transform = 'translateY(0)';
         });
     });
@@ -96,20 +97,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const qaBackdrop = document.getElementById('qaBackdrop');
 
     if (quickMenuBtn && quickAccessOverlay && quickAccessClose) {
-        quickMenuBtn.addEventListener('click', (e) => {
+        if (quickMenuBtn) quickMenuBtn.addEventListener('click', (e) => {
             e.preventDefault();
             quickAccessOverlay.classList.add('active');
             document.body.style.overflow = 'hidden'; // Arka plan kaymasını engelle
         });
 
-        quickAccessClose.addEventListener('click', () => {
+        if (quickAccessClose) quickAccessClose.addEventListener('click', () => {
             quickAccessOverlay.classList.remove('active');
             document.body.style.overflow = '';
         });
 
         // Arka plana tıklanınca kapat
         if (qaBackdrop) {
-            qaBackdrop.addEventListener('click', () => {
+            if (qaBackdrop) qaBackdrop.addEventListener('click', () => {
                 quickAccessOverlay.classList.remove('active');
                 document.body.style.overflow = '';
             });
@@ -122,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (qaTabs.length > 0) {
         qaTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
+            if (tab) tab.addEventListener('click', () => {
                 // Remove active from all tabs
                 qaTabs.forEach(t => t.classList.remove('active'));
                 // Add active to clicked tab
@@ -162,24 +163,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (scrollMenuBtn) {
-        scrollMenuBtn.addEventListener('click', openSidePanel);
+        if (scrollMenuBtn) scrollMenuBtn.addEventListener('click', openSidePanel);
     }
     
     if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', openSidePanel);
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openSidePanel);
     }
 
     if (sidePanelClose) {
-        sidePanelClose.addEventListener('click', closeSidePanel);
+        if (sidePanelClose) sidePanelClose.addEventListener('click', closeSidePanel);
     }
 
     if (sidePanelBackdrop) {
-        sidePanelBackdrop.addEventListener('click', closeSidePanel);
+        if (sidePanelBackdrop) sidePanelBackdrop.addEventListener('click', closeSidePanel);
     }
 
     // Accordion (alt menü toggle)
     document.querySelectorAll('.side-panel-link[data-toggle="sub"]').forEach(link => {
-        link.addEventListener('click', (e) => {
+        if (link) link.addEventListener('click', (e) => {
             e.preventDefault();
             const parentItem = link.closest('.side-panel-item');
             const wasActive = parentItem.classList.contains('active');
@@ -202,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Nested Accordion (Alt-alt menü toggle)
     document.querySelectorAll('.side-panel-nested-link[data-toggle="nested-sub"]').forEach(link => {
-        link.addEventListener('click', (e) => {
+        if (link) link.addEventListener('click', (e) => {
             e.preventDefault();
             const parentNestedItem = link.closest('.side-panel-nested-item');
             
@@ -212,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (scrollQuickMenuBtn && quickAccessOverlay) {
-        scrollQuickMenuBtn.addEventListener('click', () => {
+        if (scrollQuickMenuBtn) scrollQuickMenuBtn.addEventListener('click', () => {
             quickAccessOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
         });
@@ -220,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const mobileBottomQuickMenu = document.getElementById('mobileBottomQuickMenu');
     if (mobileBottomQuickMenu && quickAccessOverlay) {
-        mobileBottomQuickMenu.addEventListener('click', (e) => {
+        if (mobileBottomQuickMenu) mobileBottomQuickMenu.addEventListener('click', (e) => {
             e.preventDefault();
             quickAccessOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -229,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const mobileBottomSearch = document.getElementById('mobileBottomSearch');
     if (mobileBottomSearch) {
-        mobileBottomSearch.addEventListener('click', (e) => {
+        if (mobileBottomSearch) mobileBottomSearch.addEventListener('click', (e) => {
             e.preventDefault();
             // Search will be implemented later
         });
@@ -240,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // HERO SLIDER
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const slides = document.querySelectorAll('.hero-slide');
     const indicators = document.querySelectorAll('.indicator');
     let currentSlide = 0;
@@ -270,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     indicators.forEach((ind, index) => {
-        ind.addEventListener('click', () => {
+        if (ind) ind.addEventListener('click', () => {
             stopSlider();
             goToSlide(index);
             startSlider();
@@ -285,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // CALENDAR WIDGET
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const calendarGrid = document.querySelector('.calendar-grid');
     const monthYearText = document.querySelector('.calendar-nav span');
     const prevBtn = document.querySelector('.calendar-nav .fa-chevron-left');
@@ -344,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 dayDiv.classList.add('today');
             }
 
-            dayDiv.addEventListener('click', () => {
+            if (dayDiv) dayDiv.addEventListener('click', () => {
                 // Remove active class from all
                 document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('active'));
                 dayDiv.classList.add('active');
@@ -356,12 +357,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderCalendar(currentDate);
 
-    prevBtn.addEventListener('click', () => {
+    if (prevBtn) prevBtn.addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() - 1);
         renderCalendar(currentDate);
     });
 
-    nextBtn.addEventListener('click', () => {
+    if (nextBtn) nextBtn.addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() + 1);
         renderCalendar(currentDate);
     });
@@ -370,25 +371,26 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // SHARE OVERLAY
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const btnShareOverlay = document.getElementById('btnShareOverlay');
     const shareOverlay = document.getElementById('shareOverlay');
     const shareClose = document.getElementById('shareClose');
+    if (!btnShareOverlay) return;
 
     if (btnShareOverlay && shareOverlay && shareClose) {
-        btnShareOverlay.addEventListener('click', (e) => {
+        if (btnShareOverlay) btnShareOverlay.addEventListener('click', (e) => {
             e.preventDefault();
             shareOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
         });
 
-        shareClose.addEventListener('click', () => {
+        if (shareClose) shareClose.addEventListener('click', () => {
             shareOverlay.classList.remove('active');
             document.body.style.overflow = '';
         });
 
         // Close on escape key
-        document.addEventListener('keydown', (e) => {
+        if (document) document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && shareOverlay.classList.contains('active')) {
                 shareOverlay.classList.remove('active');
                 document.body.style.overflow = '';
@@ -400,11 +402,11 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // ANNOUNCEMENTS TABS
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const annTabs = document.querySelectorAll('#duyuruTabs .ann-tab');
     
     annTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
+        if (tab) tab.addEventListener('click', () => {
             // Remove active from all tabs
             annTabs.forEach(t => t.classList.remove('active'));
             // Add active to clicked tab
@@ -423,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // LIGHTBOX (Gallery Photo Viewer)
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('lightboxOverlay');
     const img = document.getElementById('lightboxImg');
     const closeBtn = document.getElementById('lightboxClose');
@@ -474,24 +476,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Attach click to each gallery card
     galleryCards.forEach(card => {
-        card.addEventListener('click', () => {
+        if (card) card.addEventListener('click', () => {
             const src = card.querySelector('img').src;
             const idx = sources.indexOf(src);
             openLightbox(idx >= 0 ? idx : 0);
         });
     });
 
-    closeBtn.addEventListener('click', closeLightbox);
-    nextBtn.addEventListener('click', nextImage);
-    prevBtn.addEventListener('click', prevImage);
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (nextBtn) nextBtn.addEventListener('click', nextImage);
+    if (prevBtn) prevBtn.addEventListener('click', prevImage);
 
     // Close on overlay background click
-    overlay.addEventListener('click', (e) => {
+    if (overlay) overlay.addEventListener('click', (e) => {
         if (e.target === overlay) closeLightbox();
     });
 
     // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
+    if (document) document.addEventListener('keydown', (e) => {
         if (!overlay.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowRight') nextImage();
@@ -502,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // GALLERY PAGE - Filter & Lightbox
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const cards = document.querySelectorAll('.gallery-page-card');
     const filterSelect = document.querySelector('.gallery-filter-select');
 
@@ -510,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Dropdown filter functionality
     if (filterSelect) {
-        filterSelect.addEventListener('change', (e) => {
+        if (filterSelect) filterSelect.addEventListener('change', (e) => {
             const filter = e.target.value;
             cards.forEach(card => {
                 if (filter === 'all' || card.getAttribute('data-category') === filter) {
@@ -527,13 +529,13 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(card => {
         const overlay = card.querySelector('.gp-overlay');
         const img = card.querySelector('img');
-        card.addEventListener('mouseenter', () => {
+        if (card) card.addEventListener('mouseenter', () => {
             if (overlay) overlay.style.opacity = '1';
             if (img) img.style.transform = 'scale(1.08)';
             card.style.transform = 'translateY(-6px)';
             card.style.boxShadow = '0 12px 35px rgba(0,0,0,0.15)';
         });
-        card.addEventListener('mouseleave', () => {
+        if (card) card.addEventListener('mouseleave', () => {
             if (overlay) overlay.style.opacity = '0';
             if (img) img.style.transform = 'scale(1)';
             card.style.transform = 'translateY(0)';
@@ -541,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Lightbox click
-        card.addEventListener('click', () => {
+        if (card) card.addEventListener('click', () => {
             const src = card.querySelector('img').src;
             const lightbox = document.getElementById('lightboxOverlay');
             const lightboxImg = document.getElementById('lightboxImg');
@@ -590,7 +592,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // STATS SECTION (Gauge & Counters)
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const statsSection = document.getElementById('statsSection');
     const counters = document.querySelectorAll('.stat-number');
     const gauges = document.querySelectorAll('.gauge-progress');
@@ -649,11 +651,11 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // SCROLL TO TOP BUTTON
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     
     if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
+        if (window) window.addEventListener('scroll', () => {
             if (window.scrollY > 400) {
                 scrollTopBtn.classList.add('show');
             } else {
@@ -661,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        scrollTopBtn.addEventListener('click', () => {
+        if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'
@@ -673,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // MASCOT CHATBOT LOGIC
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document) document.addEventListener('DOMContentLoaded', () => {
     const chatbotBtn = document.getElementById('chatbotBtn');
     const chatbotWindow = document.getElementById('chatbotWindow');
     const chatbotClose = document.getElementById('chatbotClose');
@@ -683,12 +685,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const badge = document.querySelector('.chatbot-badge');
 
     if (chatbotBtn && chatbotWindow) {
-        chatbotBtn.addEventListener('click', () => {
+        if (chatbotBtn) chatbotBtn.addEventListener('click', () => {
             chatbotWindow.classList.add('open');
             if (badge) badge.style.display = 'none'; // Hide badge when opened
         });
 
-        chatbotClose.addEventListener('click', () => {
+        if (chatbotClose) chatbotClose.addEventListener('click', () => {
             chatbotWindow.classList.remove('open');
         });
         
@@ -731,11 +733,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (chatbotSend) {
-            chatbotSend.addEventListener('click', handleSend);
+            if (chatbotSend) chatbotSend.addEventListener('click', handleSend);
         }
 
         if (chatbotInput) {
-            chatbotInput.addEventListener('keypress', (e) => {
+            if (chatbotInput) chatbotInput.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') {
                     handleSend();
                 }
@@ -744,7 +746,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
         quickReplyBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            if (btn) btn.addEventListener('click', (e) => {
                 const text = e.target.textContent;
                 appendUserMessage(text);
                 
